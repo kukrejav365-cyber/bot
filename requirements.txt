@@ -1,0 +1,4 @@
+telethon>=1.34
+yt-dlp
+gTTS
+requests
