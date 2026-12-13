@@ -61,6 +61,15 @@ def _save():
 
 STATE = _load()
 
+# approvers are always allowed to /host themselves — seed into approved list
+_seeded = False
+for _aid in APPROVERS:
+    if _aid not in STATE["approved"]:
+        STATE["approved"].append(_aid)
+        _seeded = True
+if _seeded:
+    _save()
+
 def u(uid: int) -> dict:
     return STATE["users"].setdefault(str(uid), {"state": "NEW"})
 
